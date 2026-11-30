@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>TrackMan Scouting &amp; Development Reports – Nicholas Hutchison</title>
+<title>Pitching Analytics &amp; Player Development – Nicholas Hutchison</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Pitch Reports</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../resume.html"> 
+    <a class="nav-link" href="../files/Nicholas-Hutchison-Resume.pdf"> 
 <span class="menu-text">Resume</span></a>
   </li>  
 </ul>
@@ -124,15 +124,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#metrics-included" id="toc-metrics-included" class="nav-link" data-scroll-target="#metrics-included">Metrics Included</a>
+  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a></li>
+  <li><a href="#analytical-workflow" id="toc-analytical-workflow" class="nav-link" data-scroll-target="#analytical-workflow">Analytical Workflow</a></li>
+  <li><a href="#analytical-framework" id="toc-analytical-framework" class="nav-link" data-scroll-target="#analytical-framework">Analytical Framework</a></li>
+  <li><a href="#statistical-modeling" id="toc-statistical-modeling" class="nav-link" data-scroll-target="#statistical-modeling">Statistical Modeling</a>
   <ul class="collapse">
-  <li><a href="#pitch-characteristics" id="toc-pitch-characteristics" class="nav-link" data-scroll-target="#pitch-characteristics">Pitch Characteristics</a></li>
-  <li><a href="#swing-miss" id="toc-swing-miss" class="nav-link" data-scroll-target="#swing-miss">Swing &amp; Miss</a></li>
-  <li><a href="#contact-quality" id="toc-contact-quality" class="nav-link" data-scroll-target="#contact-quality">Contact Quality</a></li>
-  <li><a href="#advanced-development-metrics" id="toc-advanced-development-metrics" class="nav-link" data-scroll-target="#advanced-development-metrics">Advanced Development Metrics</a></li>
+  <li><a href="#logistic-strike-zone-model" id="toc-logistic-strike-zone-model" class="nav-link" data-scroll-target="#logistic-strike-zone-model">Logistic Strike Zone Model</a></li>
+  <li><a href="#run-expectancy-pitch-value" id="toc-run-expectancy-pitch-value" class="nav-link" data-scroll-target="#run-expectancy-pitch-value">Run Expectancy &amp; Pitch Value</a></li>
+  <li><a href="#expected-contact-quality" id="toc-expected-contact-quality" class="nav-link" data-scroll-target="#expected-contact-quality">Expected Contact Quality</a></li>
   </ul></li>
+  <li><a href="#pitch-movement-analysis" id="toc-pitch-movement-analysis" class="nav-link" data-scroll-target="#pitch-movement-analysis">Pitch Movement Analysis</a></li>
   <li><a href="#example-player-report" id="toc-example-player-report" class="nav-link" data-scroll-target="#example-player-report">Example Player Report</a></li>
+  <li><a href="#baseball-applications" id="toc-baseball-applications" class="nav-link" data-scroll-target="#baseball-applications">Baseball Applications</a></li>
   <li><a href="#future-development" id="toc-future-development" class="nav-link" data-scroll-target="#future-development">Future Development</a></li>
   <li><a href="#technical-stack" id="toc-technical-stack" class="nav-link" data-scroll-target="#technical-stack">Technical Stack</a></li>
   </ul>
@@ -143,7 +146,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">TrackMan Scouting &amp; Development Reports</h1>
+<h1 class="title">Pitching Analytics &amp; Player Development</h1>
+<p class="subtitle lead">TrackMan | Statistical Modeling | Automated Reporting</p>
 </div>
 
 
@@ -160,27 +164,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>These reports were developed using TrackMan data and R to support pitcher evaluation and development.</p>
-<p>The goal is to combine pitch characteristics, movement profiles, contact quality, and advanced metrics into coach-facing player reports.</p>
+<section id="project-overview" class="level2">
+<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
+<p>Developed a modular R-based analytical framework that transforms raw TrackMan pitch-level data into automated performance reports and actionable player development insights.</p>
+<p>The framework integrates pitch characteristics, plate discipline, contact quality, and statistical modeling to support pitcher evaluation and coaching decisions.</p>
+<p><strong>Objective:</strong> Bridge the gap between raw tracking data and actionable baseball operations research.</p>
+<p><a href="../files/Trackman-Pitcher-Report-Sample.pdf" class="btn btn-primary" target="_blank">View Sample Report</a></p>
 </section>
-<section id="metrics-included" class="level2">
-<h2 class="anchored" data-anchor-id="metrics-included">Metrics Included</h2>
-<section id="pitch-characteristics" class="level3">
+<section id="analytical-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-workflow">Analytical Workflow</h2>
+<div class="pipeline-step">
+<p><strong>01 | Data Collection</strong></p>
+<p>Import raw pitch-level TrackMan data.</p>
+</div>
+<div class="pipeline-step">
+<p><strong>02 | Data Processing</strong></p>
+<p>Clean, standardize, and structure pitch-level and plate appearance data.</p>
+</div>
+<div class="pipeline-step">
+<p><strong>03 | Feature Engineering</strong></p>
+<p>Construct performance metrics related to pitch characteristics, plate discipline, contact quality, and pitch execution.</p>
+</div>
+<div class="pipeline-step">
+<p><strong>04 | Statistical Modeling</strong></p>
+<p>Estimate called-strike probabilities, run expectancy, and expected contact quality.</p>
+</div>
+<div class="pipeline-step">
+<p><strong>05 | Automated Reporting</strong></p>
+<p>Generate performance tables, visualizations, and coach-facing player development reports.</p>
+</div>
+</section>
+<section id="analytical-framework" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-framework">Analytical Framework</h2>
+<div class="grid">
+<section id="pitch-characteristics" class="level3 g-col-12 g-col-md-6 analysis-card">
 <h3 class="anchored" data-anchor-id="pitch-characteristics">Pitch Characteristics</h3>
 <ul>
 <li>Velocity</li>
-<li>Spin Rate</li>
-<li>IVB</li>
-<li>Horizontal Break</li>
+<li>Spin rate</li>
+<li>Induced vertical break (IVB)</li>
+<li>Horizontal break</li>
 <li>Extension</li>
-<li>Release Height</li>
-<li>Release Side</li>
+<li>Release height and side</li>
 </ul>
 </section>
-<section id="swing-miss" class="level3">
-<h3 class="anchored" data-anchor-id="swing-miss">Swing &amp; Miss</h3>
+<section id="plate-discipline" class="level3 g-col-12 g-col-md-6 analysis-card">
+<h3 class="anchored" data-anchor-id="plate-discipline">Plate Discipline</h3>
 <ul>
 <li>Strike%</li>
 <li>CSW%</li>
@@ -189,57 +218,102 @@ ul.task-list li input[type="checkbox"] {
 <li>Swing%</li>
 </ul>
 </section>
-<section id="contact-quality" class="level3">
+<section id="contact-quality" class="level3 g-col-12 g-col-md-6 analysis-card">
 <h3 class="anchored" data-anchor-id="contact-quality">Contact Quality</h3>
 <ul>
-<li>Exit Velocity</li>
-<li>Launch Angle</li>
+<li>Exit velocity</li>
+<li>Launch angle</li>
+<li>Hard-hit rate</li>
 <li>xwOBACON</li>
-<li>Run Value</li>
 </ul>
 </section>
-<section id="advanced-development-metrics" class="level3">
+<section id="advanced-development-metrics" class="level3 g-col-12 g-col-md-6 analysis-card">
 <h3 class="anchored" data-anchor-id="advanced-development-metrics">Advanced Development Metrics</h3>
 <ul>
 <li>Height-adjusted VAA</li>
 <li>Release consistency</li>
 <li>Pitch tunneling proxies</li>
 <li>Movement profiles</li>
+<li>Run value</li>
 </ul>
 </section>
+</div>
+</section>
+<section id="statistical-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-modeling">Statistical Modeling</h2>
+<section id="logistic-strike-zone-model" class="level3">
+<h3 class="anchored" data-anchor-id="logistic-strike-zone-model">Logistic Strike Zone Model</h3>
+<p>Developed a logistic regression model to estimate called-strike probability using horizontal and vertical pitch location, incorporating nonlinear effects and interaction terms.</p>
+<p>This provides a probabilistic framework for evaluating pitch location and strike zone boundaries.</p>
+</section>
+<section id="run-expectancy-pitch-value" class="level3">
+<h3 class="anchored" data-anchor-id="run-expectancy-pitch-value">Run Expectancy &amp; Pitch Value</h3>
+<p>Estimated run expectancy conditional on the number of outs and constructed pitch-level run value metrics based on changes in expected runs and observed scoring outcomes.</p>
+<p>This framework quantifies pitch effectiveness beyond traditional outcome-based statistics.</p>
+</section>
+<section id="expected-contact-quality" class="level3">
+<h3 class="anchored" data-anchor-id="expected-contact-quality">Expected Contact Quality</h3>
+<p>Utilized exit velocity and launch angle to estimate expected offensive production on contact through xwOBACON.</p>
+<p>This provides a measure of contact quality that is less dependent on observed hit outcomes.</p>
+</section>
+</section>
+<section id="pitch-movement-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="pitch-movement-analysis">Pitch Movement Analysis</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/pitch-movement.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p>Pitch movement visualizations provide insight into arsenal differentiation, pitch shape, and movement consistency across pitch types.</p>
+<p>These profiles help identify opportunities for pitch design and arsenal development.</p>
 </section>
 <section id="example-player-report" class="level2">
 <h2 class="anchored" data-anchor-id="example-player-report">Example Player Report</h2>
-<p>This sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a player development summary.</p>
+<p>The sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a comprehensive player development summary.</p>
 <p>Player-identifying information has been removed.</p>
-<p><a href="../files/Trackman-Pitcher-Report-Sample.pdf">Download Sample Report</a></p>
+<p><a href="../files/Trackman-Pitcher-Report-Sample.pdf" class="btn btn-outline-primary" target="_blank">Download Sample Report</a></p>
+</section>
+<section id="baseball-applications" class="level2">
+<h2 class="anchored" data-anchor-id="baseball-applications">Baseball Applications</h2>
+<ul>
+<li>Pitch design and arsenal evaluation</li>
+<li>Pitch execution and location effectiveness</li>
+<li>Swing-and-miss generation</li>
+<li>Contact suppression</li>
+<li>Player performance monitoring</li>
+<li>Coach-facing decision support</li>
+</ul>
 </section>
 <section id="future-development" class="level2">
 <h2 class="anchored" data-anchor-id="future-development">Future Development</h2>
-<p>Planned additions:</p>
 <ul>
-<li>Automated report generation</li>
 <li>Pitch sequencing analysis</li>
+<li>Count-specific pitch optimization</li>
 <li>Markov decision models</li>
+<li>Expanded pitch execution modeling</li>
+<li>Longitudinal player development analysis</li>
 </ul>
 </section>
 <section id="technical-stack" class="level2">
 <h2 class="anchored" data-anchor-id="technical-stack">Technical Stack</h2>
-<p><strong>Languages &amp; Tools</strong></p>
-<ul>
-<li>R</li>
-<li>Quarto</li>
-<li>TrackMan</li>
-</ul>
-<p><strong>Packages</strong></p>
-<ul>
-<li>dplyr</li>
-<li>ggplot2</li>
-<li>gt</li>
-<li>tidyr</li>
-<li>purrr</li>
-</ul>
-<hr>
+<div class="grid">
+<section id="languages-tools" class="level3 g-col-12 g-col-md-6 analysis-card">
+<h3 class="anchored" data-anchor-id="languages-tools">Languages &amp; Tools</h3>
+<p>R, Quarto, TrackMan</p>
+</section>
+<section id="data-processing" class="level3 g-col-12 g-col-md-6 analysis-card">
+<h3 class="anchored" data-anchor-id="data-processing">Data Processing</h3>
+<p>dplyr, tidyr, purrr</p>
+</section>
+<section id="visualization-reporting" class="level3 g-col-12 g-col-md-6 analysis-card">
+<h3 class="anchored" data-anchor-id="visualization-reporting">Visualization &amp; Reporting</h3>
+<p>ggplot2, gt</p>
+</section>
+<section id="statistical-methods" class="level3 g-col-12 g-col-md-6 analysis-card">
+<h3 class="anchored" data-anchor-id="statistical-methods">Statistical Methods</h3>
+<p>Logistic regression, run expectancy estimation, feature engineering, exploratory data analysis</p>
+</section>
+</div>
 
 
 </section>

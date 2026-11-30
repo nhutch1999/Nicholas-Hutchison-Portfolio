@@ -105,66 +105,73 @@
     "text": "Download Full Presentation"
   },
   {
-    "objectID": "resume.html",
-    "href": "resume.html",
-    "title": "Resume",
-    "section": "",
-    "text": "My resume summarizes my experience in baseball analytics, data science, economics, and research.\nDownload Resume"
-  },
-  {
-    "objectID": "resume.html#selected-experience",
-    "href": "resume.html#selected-experience",
-    "title": "Resume",
-    "section": "Selected Experience",
-    "text": "Selected Experience\n\nRutgers Baseball — Baseball Analytics Intern\n\nBuilt R-based postgame pitching reports using TrackMan data\nCreated visualizations for pitch movement, velocity, spin, release consistency, and contact quality\nDeveloped coach-facing summaries to support player evaluation and development\n\n\n\nBaseball Research Intern — Foul Territory Network\n\nResearched arbitration, free agency, Rule 5, and roster construction topics\nProduced data-backed research notes for baseball media and analysis"
-  },
-  {
-    "objectID": "resume.html#technical-skills",
-    "href": "resume.html#technical-skills",
-    "title": "Resume",
-    "section": "Technical Skills",
-    "text": "Technical Skills\n\nR\nggplot2\ndplyr\nEconometrics\nRegression modeling\nTrackMan data workflows"
-  },
-  {
     "objectID": "projects/pitcher-reports.html",
     "href": "projects/pitcher-reports.html",
-    "title": "TrackMan Scouting & Development Reports",
+    "title": "Pitching Analytics & Player Development",
     "section": "",
-    "text": "These reports were developed using TrackMan data and R to support pitcher evaluation and development.\nThe goal is to combine pitch characteristics, movement profiles, contact quality, and advanced metrics into coach-facing player reports."
+    "text": "Developed a modular R-based analytical framework that transforms raw TrackMan pitch-level data into automated performance reports and actionable player development insights.\nThe framework integrates pitch characteristics, plate discipline, contact quality, and statistical modeling to support pitcher evaluation and coaching decisions.\nObjective: Bridge the gap between raw tracking data and actionable baseball operations research.\nView Sample Report"
   },
   {
-    "objectID": "projects/pitcher-reports.html#overview",
-    "href": "projects/pitcher-reports.html#overview",
-    "title": "TrackMan Scouting & Development Reports",
+    "objectID": "projects/pitcher-reports.html#project-overview",
+    "href": "projects/pitcher-reports.html#project-overview",
+    "title": "Pitching Analytics & Player Development",
     "section": "",
-    "text": "These reports were developed using TrackMan data and R to support pitcher evaluation and development.\nThe goal is to combine pitch characteristics, movement profiles, contact quality, and advanced metrics into coach-facing player reports."
+    "text": "Developed a modular R-based analytical framework that transforms raw TrackMan pitch-level data into automated performance reports and actionable player development insights.\nThe framework integrates pitch characteristics, plate discipline, contact quality, and statistical modeling to support pitcher evaluation and coaching decisions.\nObjective: Bridge the gap between raw tracking data and actionable baseball operations research.\nView Sample Report"
   },
   {
-    "objectID": "projects/pitcher-reports.html#metrics-included",
-    "href": "projects/pitcher-reports.html#metrics-included",
-    "title": "TrackMan Scouting & Development Reports",
-    "section": "Metrics Included",
-    "text": "Metrics Included\n\nPitch Characteristics\n\nVelocity\nSpin Rate\nIVB\nHorizontal Break\nExtension\nRelease Height\nRelease Side\n\n\n\nSwing & Miss\n\nStrike%\nCSW%\nWhiff%\nChase%\nSwing%\n\n\n\nContact Quality\n\nExit Velocity\nLaunch Angle\nxwOBACON\nRun Value\n\n\n\nAdvanced Development Metrics\n\nHeight-adjusted VAA\nRelease consistency\nPitch tunneling proxies\nMovement profiles"
+    "objectID": "projects/pitcher-reports.html#analytical-workflow",
+    "href": "projects/pitcher-reports.html#analytical-workflow",
+    "title": "Pitching Analytics & Player Development",
+    "section": "Analytical Workflow",
+    "text": "Analytical Workflow\n\n01 | Data Collection\nImport raw pitch-level TrackMan data.\n\n\n02 | Data Processing\nClean, standardize, and structure pitch-level and plate appearance data.\n\n\n03 | Feature Engineering\nConstruct performance metrics related to pitch characteristics, plate discipline, contact quality, and pitch execution.\n\n\n04 | Statistical Modeling\nEstimate called-strike probabilities, run expectancy, and expected contact quality.\n\n\n05 | Automated Reporting\nGenerate performance tables, visualizations, and coach-facing player development reports."
+  },
+  {
+    "objectID": "projects/pitcher-reports.html#analytical-framework",
+    "href": "projects/pitcher-reports.html#analytical-framework",
+    "title": "Pitching Analytics & Player Development",
+    "section": "Analytical Framework",
+    "text": "Analytical Framework\n\n\nPitch Characteristics\n\nVelocity\nSpin rate\nInduced vertical break (IVB)\nHorizontal break\nExtension\nRelease height and side\n\n\n\nPlate Discipline\n\nStrike%\nCSW%\nWhiff%\nChase%\nSwing%\n\n\n\nContact Quality\n\nExit velocity\nLaunch angle\nHard-hit rate\nxwOBACON\n\n\n\nAdvanced Development Metrics\n\nHeight-adjusted VAA\nRelease consistency\nPitch tunneling proxies\nMovement profiles\nRun value"
+  },
+  {
+    "objectID": "projects/pitcher-reports.html#statistical-modeling",
+    "href": "projects/pitcher-reports.html#statistical-modeling",
+    "title": "Pitching Analytics & Player Development",
+    "section": "Statistical Modeling",
+    "text": "Statistical Modeling\n\nLogistic Strike Zone Model\nDeveloped a logistic regression model to estimate called-strike probability using horizontal and vertical pitch location, incorporating nonlinear effects and interaction terms.\nThis provides a probabilistic framework for evaluating pitch location and strike zone boundaries.\n\n\nRun Expectancy & Pitch Value\nEstimated run expectancy conditional on the number of outs and constructed pitch-level run value metrics based on changes in expected runs and observed scoring outcomes.\nThis framework quantifies pitch effectiveness beyond traditional outcome-based statistics.\n\n\nExpected Contact Quality\nUtilized exit velocity and launch angle to estimate expected offensive production on contact through xwOBACON.\nThis provides a measure of contact quality that is less dependent on observed hit outcomes."
+  },
+  {
+    "objectID": "projects/pitcher-reports.html#pitch-movement-analysis",
+    "href": "projects/pitcher-reports.html#pitch-movement-analysis",
+    "title": "Pitching Analytics & Player Development",
+    "section": "Pitch Movement Analysis",
+    "text": "Pitch Movement Analysis\n\n\n\n\n\nPitch movement visualizations provide insight into arsenal differentiation, pitch shape, and movement consistency across pitch types.\nThese profiles help identify opportunities for pitch design and arsenal development."
   },
   {
     "objectID": "projects/pitcher-reports.html#example-player-report",
     "href": "projects/pitcher-reports.html#example-player-report",
-    "title": "TrackMan Scouting & Development Reports",
+    "title": "Pitching Analytics & Player Development",
     "section": "Example Player Report",
-    "text": "Example Player Report\nThis sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a player development summary.\nPlayer-identifying information has been removed.\nDownload Sample Report"
+    "text": "Example Player Report\nThe sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a comprehensive player development summary.\nPlayer-identifying information has been removed.\nDownload Sample Report"
+  },
+  {
+    "objectID": "projects/pitcher-reports.html#baseball-applications",
+    "href": "projects/pitcher-reports.html#baseball-applications",
+    "title": "Pitching Analytics & Player Development",
+    "section": "Baseball Applications",
+    "text": "Baseball Applications\n\nPitch design and arsenal evaluation\nPitch execution and location effectiveness\nSwing-and-miss generation\nContact suppression\nPlayer performance monitoring\nCoach-facing decision support"
   },
   {
     "objectID": "projects/pitcher-reports.html#future-development",
     "href": "projects/pitcher-reports.html#future-development",
-    "title": "TrackMan Scouting & Development Reports",
+    "title": "Pitching Analytics & Player Development",
     "section": "Future Development",
-    "text": "Future Development\nPlanned additions:\n\nAutomated report generation\nPitch sequencing analysis\nMarkov decision models"
+    "text": "Future Development\n\nPitch sequencing analysis\nCount-specific pitch optimization\nMarkov decision models\nExpanded pitch execution modeling\nLongitudinal player development analysis"
   },
   {
     "objectID": "projects/pitcher-reports.html#technical-stack",
     "href": "projects/pitcher-reports.html#technical-stack",
-    "title": "TrackMan Scouting & Development Reports",
+    "title": "Pitching Analytics & Player Development",
     "section": "Technical Stack",
-    "text": "Technical Stack\nLanguages & Tools\n\nR\nQuarto\nTrackMan\n\nPackages\n\ndplyr\nggplot2\ngt\ntidyr\npurrr"
+    "text": "Technical Stack\n\n\nLanguages & Tools\nR, Quarto, TrackMan\n\n\nData Processing\ndplyr, tidyr, purrr\n\n\nVisualization & Reporting\nggplot2, gt\n\n\nStatistical Methods\nLogistic regression, run expectancy estimation, feature engineering, exploratory data analysis"
   }
 ]

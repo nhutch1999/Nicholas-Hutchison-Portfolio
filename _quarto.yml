@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - "files/*.pdf"
 
 website:
   title: "Nicholas Hutchison"
@@ -12,7 +14,7 @@ website:
         text: Arbitration Research
       - href: projects/pitcher-reports.qmd
         text: Pitch Reports
-      - href: resume.qmd
+      - href: files/Nicholas-Hutchison-Resume.pdf
         text: Resume
 
 format:

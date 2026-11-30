@@ -1,26 +1,71 @@
 ---
-title: "TrackMan Scouting & Development Reports"
+title: "Pitching Analytics & Player Development"
+subtitle: "TrackMan | Statistical Modeling | Automated Reporting"
+toc: true
 ---
 
-## Overview
+## Project Overview
 
-These reports were developed using TrackMan data and R to support pitcher evaluation and development.
+Developed a modular R-based analytical framework that transforms raw TrackMan pitch-level data into automated performance reports and actionable player development insights.
 
-The goal is to combine pitch characteristics, movement profiles, contact quality, and advanced metrics into coach-facing player reports.
+The framework integrates pitch characteristics, plate discipline, contact quality, and statistical modeling to support pitcher evaluation and coaching decisions.
 
-## Metrics Included
+**Objective:** Bridge the gap between raw tracking data and actionable baseball operations research.
+
+[View Sample Report](../files/Trackman-Pitcher-Report-Sample.pdf){.btn .btn-primary target="_blank"}
+
+## Analytical Workflow
+
+::: {.pipeline-step}
+**01 | Data Collection**
+
+Import raw pitch-level TrackMan data.
+:::
+
+::: {.pipeline-step}
+**02 | Data Processing**
+
+Clean, standardize, and structure pitch-level and plate appearance data.
+:::
+
+::: {.pipeline-step}
+**03 | Feature Engineering**
+
+Construct performance metrics related to pitch characteristics, plate discipline, contact quality, and pitch execution.
+:::
+
+::: {.pipeline-step}
+**04 | Statistical Modeling**
+
+Estimate called-strike probabilities, run expectancy, and expected contact quality.
+:::
+
+::: {.pipeline-step}
+**05 | Automated Reporting**
+
+Generate performance tables, visualizations, and coach-facing player development reports.
+:::
+
+## Analytical Framework
+
+::::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
 
 ### Pitch Characteristics
 
 - Velocity
-- Spin Rate
-- IVB
-- Horizontal Break
+- Spin rate
+- Induced vertical break (IVB)
+- Horizontal break
 - Extension
-- Release Height
-- Release Side
+- Release height and side
 
-### Swing & Miss
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
+
+### Plate Discipline
 
 - Strike%
 - CSW%
@@ -28,12 +73,20 @@ The goal is to combine pitch characteristics, movement profiles, contact quality
 - Chase%
 - Swing%
 
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
+
 ### Contact Quality
 
-- Exit Velocity
-- Launch Angle
+- Exit velocity
+- Launch angle
+- Hard-hit rate
 - xwOBACON
-- Run Value
+
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
 
 ### Advanced Development Metrics
 
@@ -41,37 +94,99 @@ The goal is to combine pitch characteristics, movement profiles, contact quality
 - Release consistency
 - Pitch tunneling proxies
 - Movement profiles
+- Run value
+
+:::
+
+:::::
+
+## Statistical Modeling
+
+### Logistic Strike Zone Model
+
+Developed a logistic regression model to estimate called-strike probability using horizontal and vertical pitch location, incorporating nonlinear effects and interaction terms.
+
+This provides a probabilistic framework for evaluating pitch location and strike zone boundaries.
+
+### Run Expectancy & Pitch Value
+
+Estimated run expectancy conditional on the number of outs and constructed pitch-level run value metrics based on changes in expected runs and observed scoring outcomes.
+
+This framework quantifies pitch effectiveness beyond traditional outcome-based statistics.
+
+### Expected Contact Quality
+
+Utilized exit velocity and launch angle to estimate expected offensive production on contact through xwOBACON.
+
+This provides a measure of contact quality that is less dependent on observed hit outcomes.
+
+## Pitch Movement Analysis
+
+![](../images/pitch-movement.png){width="90%" fig-align="center"}
+
+Pitch movement visualizations provide insight into arsenal differentiation, pitch shape, and movement consistency across pitch types.
+
+These profiles help identify opportunities for pitch design and arsenal development.
 
 ## Example Player Report
 
-This sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a player development summary.
+The sample report combines movement profiles, velocity distributions, release consistency, VAA analysis, contact quality, and run value metrics into a comprehensive player development summary.
 
 Player-identifying information has been removed.
 
-[Download Sample Report](../files/Trackman-Pitcher-Report-Sample.pdf)
+[Download Sample Report](../files/Trackman-Pitcher-Report-Sample.pdf){.btn .btn-outline-primary target="_blank"}
+
+## Baseball Applications
+
+- Pitch design and arsenal evaluation
+- Pitch execution and location effectiveness
+- Swing-and-miss generation
+- Contact suppression
+- Player performance monitoring
+- Coach-facing decision support
 
 ## Future Development
 
-Planned additions:
-
-- Automated report generation
 - Pitch sequencing analysis
+- Count-specific pitch optimization
 - Markov decision models
+- Expanded pitch execution modeling
+- Longitudinal player development analysis
 
 ## Technical Stack
 
-**Languages & Tools**
+::::: {.grid}
 
-- R
-- Quarto
-- TrackMan
+::: {.g-col-12 .g-col-md-6 .analysis-card}
 
-**Packages**
+### Languages & Tools
 
-- dplyr
-- ggplot2
-- gt
-- tidyr
-- purrr
+R, Quarto, TrackMan
 
-------------------------------------------------------------------------
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
+
+### Data Processing
+
+dplyr, tidyr, purrr
+
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
+
+### Visualization & Reporting
+
+ggplot2, gt
+
+:::
+
+::: {.g-col-12 .g-col-md-6 .analysis-card}
+
+### Statistical Methods
+
+Logistic regression, run expectancy estimation, feature engineering, exploratory data analysis
+
+:::
+
+:::::

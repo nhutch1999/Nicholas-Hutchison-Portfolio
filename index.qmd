@@ -18,7 +18,7 @@ My primary interests include baseball operations, applied analytics, machine lea
 
 ::: {.profile-links}
 
-[Resume](resume.qmd)
+[Resume](files/Nicholas-Hutchison-Resume.pdf){target="_blank"}
 
 [LinkedIn](https://www.linkedin.com/in/nphutchison/)
 
