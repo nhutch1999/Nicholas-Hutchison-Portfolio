@@ -48,9 +48,7 @@ This sample report combines movement profiles, velocity distributions, release c
 
 Player-identifying information has been removed.
 
-
 [Download Sample Report](../files/Trackman-Pitcher-Report-Sample.pdf)
-
 
 ## Future Development
 
@@ -76,4 +74,4 @@ Planned additions:
 - tidyr
 - purrr
 
----
+------------------------------------------------------------------------

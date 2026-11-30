@@ -126,13 +126,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research Question</a></li>
   <li><a href="#project-overview" id="toc-project-overview" class="nav-link" data-scroll-target="#project-overview">Project Overview</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#sample-summary" id="toc-sample-summary" class="nav-link" data-scroll-target="#sample-summary">Sample Summary</a></li>
   <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a></li>
-  <li><a href="#regression-specification" id="toc-regression-specification" class="nav-link" data-scroll-target="#regression-specification">Regression Specification</a></li>
-  <li><a href="#lasso-variable-selection" id="toc-lasso-variable-selection" class="nav-link" data-scroll-target="#lasso-variable-selection">LASSO Variable Selection</a></li>
-  <li><a href="#model-findings" id="toc-model-findings" class="nav-link" data-scroll-target="#model-findings">Model Findings</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
   <li><a href="#baseball-operations-application" id="toc-baseball-operations-application" class="nav-link" data-scroll-target="#baseball-operations-application">Baseball Operations Application</a></li>
-  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
+  <li><a href="#limitations-and-future-improvements" id="toc-limitations-and-future-improvements" class="nav-link" data-scroll-target="#limitations-and-future-improvements">Limitations and Future Improvements</a></li>
   <li><a href="#full-presentation" id="toc-full-presentation" class="nav-link" data-scroll-target="#full-presentation">Full Presentation</a></li>
   <li><a href="#download-full-presentation" id="toc-download-full-presentation" class="nav-link" data-scroll-target="#download-full-presentation">Download Full Presentation</a></li>
   </ul>
@@ -166,92 +163,74 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="project-overview" class="level2">
 <h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>This project uses arbitration salary data and pitching performance metrics to estimate which factors most influence first-year arbitration salaries.</p>
-<p>The goal is to connect econometric modeling with a real baseball operations question: how players are valued during the arbitration process.</p>
+<p>This project examines the relationship between pitching performance and first-year MLB arbitration salaries from 2016-2026. I applied Ordinary Least Squares (OLS) regression and LASSO regularization to evaluate how workload, run prevention, and advanced pitching metrics are associated with salary outcomes.</p>
+<p>By combining traditional performance measures with advanced Statcast metrics, the analysis explore how econometric modeling can support salary forecasting, player valuation, and roster construction.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>This analysis combines MLB arbitration salary data with preceding-season pitching performance metrics.</p>
 <ul>
-<li>Salary data: Spotrac</li>
-<li>Performance data: Fangraphs / Statcast</li>
-<li>Sample: First-year arbitration and Super Two starting pitchers</li>
-<li>Years: 2016–2026</li>
-<li>Observations: 124 pitchers</li>
+<li><strong>Salary data:</strong> Spotrac</li>
+<li>Performance data: Fangraphs and Statcast</li>
+<li><strong>Sample:</strong> First-year arbitration and Super Two starting pitchers classified as starting pitchers (SP) by Spotrac</li>
+<li><strong>Arbitration Years:</strong> 2016–2026</li>
+<li><strong>Performance Period:</strong> 2015-2025</li>
+<li><strong>Final Sample:</strong> 124 pitchers-season observations</li>
 </ul>
-</section>
-<section id="sample-summary" class="level2">
-<h2 class="anchored" data-anchor-id="sample-summary">Sample Summary</h2>
-<ul>
-<li><p>124 first-year arbitration and Super-Two starting pitchers.</p></li>
-<li><p>Salary range: approximately $800K-$8M+.</p></li>
-<li><p>Average Salary: $2.89M</p></li>
-<li><p>Average Innings Pitched: 132.1</p></li>
-<li><p>Average ERA: 3.96</p></li>
-</ul>
+<p>Salary records were matched with preceding-season pitching statistics by player name and arbitration year. Observations missing salary, innings pitched (IP), earned run average (ERA), strikeout rate (K%), or walk rate (BB%) were excluded.</p>
 </section>
 <section id="methodology" class="level2">
 <h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
-<p>I used two complementary modeling approaches:</p>
+<p>I used two complementary statistical approaches:</p>
 <ul>
-<li><p>Ordinary Least Squares (OLS) regression to estimate the relationship between performance metrics and arbitration salary.</p></li>
-<li><p>LASSO regularization to identify the most influential predictors and reduce model complexity.</p></li>
+<li><p><strong>Ordinary Least Squares (OLS)</strong>: Estimated relationships between traditional pitching metrics (IP, K%, BB%, and ERA) and log arbitration salary, controlling for differences across arbitration years using year fixed effects.</p></li>
+<li><p><strong>LASSO Regularization:</strong> Extended the analysis to include advanced performance measures, using cross-validation to select the penalty parameter and identify predictors retained in a more parsimonious model.</p></li>
 </ul>
-<p>Both models used first-year arbitration and Super-Two starting pitchers from 2016-2026.</p>
+<p>OLS provides an interpretable baseline for examining relationships between pitching performance and salary. LASSO explores whether alternative measures of pitching effectiveness and contact quality provide additional predictive information.</p>
 </section>
-<section id="regression-specification" class="level2">
-<h2 class="anchored" data-anchor-id="regression-specification">Regression Specification</h2>
-<p>I estimated an OLS regression using log salary as the dependent variable.</p>
-<p>log(Salaryᵢ) = β₀ + β₁(IP/10)ᵢ + β₂K%ᵢ + β₃BB%ᵢ + β₄ERAᵢ + δₜ + uᵢ</p>
-<p>Independent variables included:</p>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
+<p><strong>Workload and Run Prevention</strong></p>
 <ul>
-<li>Innings Pitched (IP)</li>
-<li>Strikeout Rate (K%)</li>
-<li>Walk Rate (BB%)</li>
-<li>ERA</li>
-<li>Year fixed effects</li>
+<li>The baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R<sup>2</sup> of 0.56, suggesting that traditional performance emetics explain a substantial portion of observed variation in log salaries.</li>
 </ul>
-<p>The logarithmic specification allows coefficients to be interpreted approximately as percentage changes in salary and helps address right-skewness in arbitration salary distributions.</p>
-<p>The model estimated how pitcher performance metrics were associated with arbitration outcomes while controlling for season-level differences.</p>
-</section>
-<section id="lasso-variable-selection" class="level2">
-<h2 class="anchored" data-anchor-id="lasso-variable-selection">LASSO Variable Selection</h2>
-<p>To complement the OLS model, I applied LASSO regularization with cross-validation to identify the optimal penalty parameter (λ) and determine which variables consistently contribute to salary predictions.</p>
-<p>The objective was to determine which pitching metrics consistently contributed to salary predictions while shrinking less informative variables toward zero.</p>
-</section>
-<section id="model-findings" class="level2">
-<h2 class="anchored" data-anchor-id="model-findings">Model Findings</h2>
+<p><strong>Workload Versus Pitching Effectiveness</strong></p>
 <ul>
-<li>Innings Pitched was the strongest predictor of first-year arbitration salary.</li>
-<li>ERA remained a significant measure of run prevention and salary value.</li>
-<li>Strikeout rate retained predictive value after controlling for workload and ERA.</li>
-<li>Walk rate contributed less explanatory power than other performance metrics.</li>
-<li>LASSO variable selection confirmed innings pitched and ERA as the most influential predictors.</li>
-<li>Season fixed effects captured changes in arbitration salary environments over time.</li>
+<li>The baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R<sup>2</sup> of 0.56, suggesting that traditional performance metrics explain a substantial portion of the observed variation in log salaries.</li>
+</ul>
+<p><strong>Advanced Performance Metrics</strong></p>
+<ul>
+<li>LASSO also retained xwOBA and Barrel Rate, suggesting that measures of contact quality may contain additional information relevant to arbitration salary modeling.</li>
+</ul>
+<p><strong>Model Limitations</strong></p>
+<ul>
+<li>Large prediction discrepancies for certain pitchers suggest that career accomplishments, pitcher roles, and arbitration comparables may help explain salary differences not fully captured by the baseline model.</li>
 </ul>
 </section>
 <section id="baseball-operations-application" class="level2">
 <h2 class="anchored" data-anchor-id="baseball-operations-application">Baseball Operations Application</h2>
-<p>This framework can be used to:</p>
+<p>This analysis provides a framework for evaluating first-year arbitration salaries using historical performance and compensation data.</p>
+<p>Potential applications include:</p>
 <ul>
-<li><p>Estimate expected arbitration salaries for eligible players.</p></li>
-<li><p>Identify potentially overvalued and undervalued arbitration cases.</p></li>
-<li><p>Support player acquisition and roster construction decisions.</p></li>
-<li><p>Evaluate comparable-player arguments used during negotiations.</p></li>
-<li><p>Quantify how traditional and modern performance metrics influence salary outcomes.</p></li>
+<li><p><strong>Salary Forecasting:</strong> Establishing baseline salary estimates for arbitration-eligible pitchers based on prior-season performance.</p></li>
+<li><p><strong>Player Valuation:</strong> Identifying pitchers whose salaries differ substantially from model estimates and investigating potential explanations.</p></li>
+<li><p><strong>Payroll Planning:</strong> Supporting future arbitration cost estimates and roster construction decisions.</p></li>
+<li><p><strong>Comparable-Player Analysis:</strong> Using statistical models alongside arbitration comparables, career accomplishments, and pitcher roles to inform salary evaluations.</p></li>
 </ul>
 </section>
-<section id="next-steps" class="level2">
-<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
-<p>Future work will focus on:</p>
+<section id="limitations-and-future-improvements" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-improvements">Limitations and Future Improvements</h2>
+<p>Several limitations should be considered when interpreting the results:</p>
 <ul>
-<li>Residual Analysis to identify overpaid and underpaid arbitration outcomes.</li>
-<li>Building comparable-player groups for arbitration forecasting.</li>
-<li>Expanding the predictor set to include metrics such as WAR and Stuff+.</li>
-<li>Compare linear models with machine learning approaches such as Random Forests and Gradient Boosting.</li>
+<li><p><strong>Omitted Variables:</strong> Career performance, service time, awards, injuries, and arbitration comparables may influence salary outcomes but are not included in the baseline model.</p></li>
+<li><p><strong>Pitcher Classification:</strong> Starting pitchers were identified using Spotrac position designations, which may not accurately reflect their actual usage. Michael King;s 2023 arbitration case illustrates this limitation.</p></li>
+<li><p><strong>Model Validation:</strong> The reported fitted-value comparisons are in-sample. Out-of-sample validation is needed to assess how well the model predicts future arbitration salaries.</p></li>
 </ul>
+<p>Future improvements could incorporate career-level statistics, pitcher-role classifications, and comparable-player information, along with out-of-sample testing to evaluate predictive performance.</p>
 </section>
 <section id="full-presentation" class="level2">
 <h2 class="anchored" data-anchor-id="full-presentation">Full Presentation</h2>
+<p>The complete presentation includes descriptive statistics, regression results, coefficient visualizations, LASSO variable selection, and evaluations of individual arbitration cases.</p>
 </section>
 <section id="download-full-presentation" class="level2">
 <h2 class="anchored" data-anchor-id="download-full-presentation"><a href="../files/Arbitration-Presentation.pdf">Download Full Presentation</a></h2>
