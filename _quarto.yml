@@ -18,4 +18,5 @@ website:
 format:
   html:
     theme: litera
+    css: styles.css
     toc: true

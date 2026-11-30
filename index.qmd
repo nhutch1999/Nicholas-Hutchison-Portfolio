@@ -1,35 +1,124 @@
-- ::: {}
-  ---
-  title: "Nicholas Hutchison"
-  ---
+---
+title: "Nicholas Hutchison"
+subtitle: "Data Science | Economics | Applied Analytics"
+toc: false
+---
 
-  ## Data Science + Economics | Rutgers Baseball Analytics
+## About Me
 
-  I build baseball analytics tools and research projects focused on player evaluation, pitcher development, and decision-making using R, econometrics, and TrackMan data.
+::: {.about-section}
 
-  ## Areas of Focus:
+::: {.about-text}
 
-  - Baseball Operations & R&D
-  - Pitcher development
-  - Econometrics
-  - Salary arbitration research
-  - TrackMan analytics
-  - Player evaluation
+I am a Data Science and Economics student at Rutgers University–New Brunswick with a previous degree in Finance and a minor in History.
 
-  ## Featured Projects
+My experience spans collegiate baseball analytics, football research and development, and financial services. I apply statistical modeling, econometrics, and computational methods to problems involving performance evaluation, forecasting, valuation, and decision-making.
 
-  ### MLB Arbitration Salary Model
+My primary interests include baseball operations, applied analytics, machine learning, and quantitative research.
 
-  Econometric model studying what drives first-year arbitration salaries for starting pitchers.
+::: {.profile-links}
 
-  [View Project](projects/arbitration.qmd)
+[Resume](resume.qmd)
 
-  ---
+[LinkedIn](https://www.linkedin.com/in/nphutchison/)
 
-  ### Trackman Scouting & Development Reports
 
-  Automated pitcher reports using TrackMan data, including movement, velocity, spin, release consistency, run value, and contact quality.
+:::
 
-  [View Project](projects/pitcher-reports.qmd)
-  ---
-  :::
+:::
+
+::: {.about-photo}
+
+![](images/headshot.jpg){.headshot fig-alt="Professional headshot of Nicholas Hutchison"}
+
+:::
+
+:::
+
+## Featured Projects
+
+::: {.project-grid}
+
+::: {.project-card}
+![](images/arbitration.png){.project-image}
+
+### MLB Arbitration Salary Analysis
+
+An econometric analysis of first-year MLB arbitration
+salaries using historical compensation and pitching
+performance data from 2016–2026.
+
+**Methods:** OLS, LASSO, fixed effects, cross-validation
+
+[View Research →](projects/arbitration.qmd)
+
+:::
+
+::: {.project-card}
+![](images/pitch-movement.png){.project-image}
+
+### TrackMan Scouting & Development Reports
+
+Automated pitching performance reports using pitch-level
+TrackMan data to evaluate pitch characteristics,
+movement, command, run value, and contact quality.
+
+**Methods:** Data processing, feature engineering,
+statistical analysis, data visualization
+
+[View Project →](projects/pitcher-reports.qmd)
+
+:::
+
+:::
+
+## Technical Skills
+
+::: {.skills-grid}
+
+::: {.skill-card}
+### Programming
+
+R, SQL, MATLAB
+:::
+
+::: {.skill-card}
+### Statistical Modeling
+
+Econometrics, OLS, logistic regression, maximum liklihood estimation, fixed effects, statistical inference
+:::
+
+::: {.skill-card}
+### Machine Learning
+
+LASSO, Random Forest, cross-validation, hyperparameter tuning; model evaluation
+:::
+
+::: {.skill-card}
+### Forecasting
+
+Time series analysis, AR/MA models, exponential smoothing, seasonal decomposition
+:::
+
+::: {.skill-card}
+### Computational Methods
+
+Numerical optimization, matrix operations, numerical integration, root-finding algorithms
+:::
+
+::: {.skill-card}
+### Visualization & Reporting
+
+ggplot2, gt, Quarto
+:::
+
+:::
+
+## Research Interests
+
+- Baseball Operations & Research and Development
+- Player Valuation, Acquisition & Roster Construction
+- Player Development & Performance Analysis
+- Financial & Economic Forecasting
+- Predictive Modeling & Decision Science
+- Applied Statistical Research

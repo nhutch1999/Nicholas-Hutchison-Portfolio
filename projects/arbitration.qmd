@@ -17,7 +17,7 @@ By combining traditional performance measures with advanced Statcast metrics, th
 This analysis combines MLB arbitration salary data with preceding-season pitching performance metrics.
 
 - **Salary data:** Spotrac
-- Performance data: Fangraphs and Statcast
+- **Performance data:** Fangraphs and Statcast
 - **Sample:** First-year arbitration and Super Two starting pitchers classified as starting pitchers (SP) by Spotrac
 - **Arbitration Years:** 2016–2026
 - **Performance Period:** 2015-2025

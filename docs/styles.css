@@ -1,0 +1,261 @@
+/* css styles */
+
+/* General typography */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  color: #334155;
+  line-height: 1.7;
+}
+
+/* Navigation bar */
+
+.navbar {
+  background-color: #14283f !important;
+}
+
+.navbar-title,
+.navbar .nav-link {
+  color: #ffffff !important;
+}
+
+.navbar .nav-link:hover {
+  color: #93c5fd !important;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+  color: #14283f;
+  font-weight: 650;
+}
+
+h1.title {
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  color: #64748b;
+}
+
+/* Section spacing */
+
+h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Links */
+
+a {
+  color: #2563a6;
+}
+
+a:hover {
+  color: #14283f;
+}
+
+/* Project cards - for the next step */
+
+.project-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 24px;
+  background-color: #f8fafc;
+  margin-bottom: 20px;
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.project-card:hover {
+  border-color: #94a3b8;
+}
+
+
+/* Override Litera body typography */
+
+body, p, li, a {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Navigation search icon */
+
+#quarto-search svg {
+  color: #ffffff !important;
+}
+
+
+/* Featured project grid */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(20, 40, 63, 0.08);
+}
+
+.project-card p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 12px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Project card images */
+
+.project-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  padding: 8px;
+}
+
+/* About Me layout */
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 30px;
+  align-items: start;
+}
+
+.headshot {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #dbe3ec;
+}
+
+.about-photo {
+  margin-top: 5px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+}
+
+/* Professional profile links */
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.profile-links p {
+  margin: 0;
+}
+
+.profile-links a {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #14283b;
+  border-radius: 5px;
+  color: #14283b;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.profile-links a:hover {
+  background-color: #14283b;
+  color: white;
+}
+
+/* Technical skills grid */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.skill-card {
+  background-color: #f5f7fa;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.skill-card h3 {
+  font-size: 1.05rem;
+  color: #14283b;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Align project links */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card > p:last-child {
+  margin-top: auto;
+  padding-top: 15px;
+  margin-bottom: 0;
+}

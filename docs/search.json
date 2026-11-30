@@ -4,7 +4,35 @@
     "href": "index.html",
     "title": "Nicholas Hutchison",
     "section": "",
-    "text": "Data Science + Economics | Rutgers Baseball Analytics\nI build baseball analytics tools and research projects focused on player evaluation, pitcher development, and decision-making using R, econometrics, and TrackMan data.\nAreas of Focus:\n\nBaseball Operations & R&D\nPitcher development\nEconometrics\nSalary arbitration research\nTrackMan analytics\nPlayer evaluation\n\nFeatured Projects\nMLB Arbitration Salary Model\nEconometric model studying what drives first-year arbitration salaries for starting pitchers.\nView Project\n\nTrackman Scouting & Development Reports\nAutomated pitcher reports using TrackMan data, including movement, velocity, spin, release consistency, run value, and contact quality.\nView Project"
+    "text": "I am a Data Science and Economics student at Rutgers University–New Brunswick with a previous degree in Finance and a minor in History.\nMy experience spans collegiate baseball analytics, football research and development, and financial services. I apply statistical modeling, econometrics, and computational methods to problems involving performance evaluation, forecasting, valuation, and decision-making.\nMy primary interests include baseball operations, applied analytics, machine learning, and quantitative research.\n\nResume\nLinkedIn"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Nicholas Hutchison",
+    "section": "",
+    "text": "I am a Data Science and Economics student at Rutgers University–New Brunswick with a previous degree in Finance and a minor in History.\nMy experience spans collegiate baseball analytics, football research and development, and financial services. I apply statistical modeling, econometrics, and computational methods to problems involving performance evaluation, forecasting, valuation, and decision-making.\nMy primary interests include baseball operations, applied analytics, machine learning, and quantitative research.\n\nResume\nLinkedIn"
+  },
+  {
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
+    "title": "Nicholas Hutchison",
+    "section": "Featured Projects",
+    "text": "Featured Projects\n\n\n\n\nMLB Arbitration Salary Analysis\nAn econometric analysis of first-year MLB arbitration salaries using historical compensation and pitching performance data from 2016–2026.\nMethods: OLS, LASSO, fixed effects, cross-validation\nView Research →\n\n\n\n\n\nTrackMan Scouting & Development Reports\nAutomated pitching performance reports using pitch-level TrackMan data to evaluate pitch characteristics, movement, command, run value, and contact quality.\nMethods: Data processing, feature engineering, statistical analysis, data visualization\nView Project →"
+  },
+  {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "Nicholas Hutchison",
+    "section": "Technical Skills",
+    "text": "Technical Skills\n\n\nProgramming\nR, SQL, MATLAB\n\n\nStatistical Modeling\nEconometrics, OLS, logistic regression, maximum liklihood estimation, fixed effects, statistical inference\n\n\nMachine Learning\nLASSO, Random Forest, cross-validation, hyperparameter tuning; model evaluation\n\n\nForecasting\nTime series analysis, AR/MA models, exponential smoothing, seasonal decomposition\n\n\nComputational Methods\nNumerical optimization, matrix operations, numerical integration, root-finding algorithms\n\n\nVisualization & Reporting\nggplot2, gt, Quarto"
+  },
+  {
+    "objectID": "index.html#research-interests",
+    "href": "index.html#research-interests",
+    "title": "Nicholas Hutchison",
+    "section": "Research Interests",
+    "text": "Research Interests\n\nBaseball Operations & Research and Development\nPlayer Valuation, Acquisition & Roster Construction\nPlayer Development & Performance Analysis\nFinancial & Economic Forecasting\nPredictive Modeling & Decision Science\nApplied Statistical Research"
   },
   {
     "objectID": "projects/arbitration.html",
@@ -35,13 +63,6 @@
     "text": "Data\nThis analysis combines MLB arbitration salary data with preceding-season pitching performance metrics.\n\nSalary data: Spotrac\nPerformance data: Fangraphs and Statcast\nSample: First-year arbitration and Super Two starting pitchers classified as starting pitchers (SP) by Spotrac\nArbitration Years: 2016–2026\nPerformance Period: 2015-2025\nFinal Sample: 124 pitchers-season observations\n\nSalary records were matched with preceding-season pitching statistics by player name and arbitration year. Observations missing salary, innings pitched (IP), earned run average (ERA), strikeout rate (K%), or walk rate (BB%) were excluded."
   },
   {
-    "objectID": "projects/arbitration.html#sample-summary",
-    "href": "projects/arbitration.html#sample-summary",
-    "title": "MLB Arbitration Salary Analysis",
-    "section": "Sample Summary",
-    "text": "Sample Summary\n\n124 first-year arbitration and Super-Two starting pitchers.\nSalary range: approximately $800K-$8M+.\nAverage Salary: $2.89M\nAverage Innings Pitched: 132.1\nAverage ERA: 3.96"
-  },
-  {
     "objectID": "projects/arbitration.html#methodology",
     "href": "projects/arbitration.html#methodology",
     "title": "MLB Arbitration Salary Analysis",
@@ -49,25 +70,11 @@
     "text": "Methodology\nI used two complementary statistical approaches:\n\nOrdinary Least Squares (OLS): Estimated relationships between traditional pitching metrics (IP, K%, BB%, and ERA) and log arbitration salary, controlling for differences across arbitration years using year fixed effects.\nLASSO Regularization: Extended the analysis to include advanced performance measures, using cross-validation to select the penalty parameter and identify predictors retained in a more parsimonious model.\n\nOLS provides an interpretable baseline for examining relationships between pitching performance and salary. LASSO explores whether alternative measures of pitching effectiveness and contact quality provide additional predictive information."
   },
   {
-    "objectID": "projects/arbitration.html#regression-specification",
-    "href": "projects/arbitration.html#regression-specification",
+    "objectID": "projects/arbitration.html#key-findings",
+    "href": "projects/arbitration.html#key-findings",
     "title": "MLB Arbitration Salary Analysis",
-    "section": "Regression Specification",
-    "text": "Regression Specification\nI estimated an OLS regression using log salary as the dependent variable.\nlog(Salaryᵢ) = β₀ + β₁(IP/10)ᵢ + β₂K%ᵢ + β₃BB%ᵢ + β₄ERAᵢ + δₜ + uᵢ\nIndependent variables included:\n\nInnings Pitched (IP)\nStrikeout Rate (K%)\nWalk Rate (BB%)\nERA\nYear fixed effects\n\nThe logarithmic specification allows coefficients to be interpreted approximately as percentage changes in salary and helps address right-skewness in arbitration salary distributions.\nThe model estimated how pitcher performance metrics were associated with arbitration outcomes while controlling for season-level differences."
-  },
-  {
-    "objectID": "projects/arbitration.html#lasso-variable-selection",
-    "href": "projects/arbitration.html#lasso-variable-selection",
-    "title": "MLB Arbitration Salary Analysis",
-    "section": "LASSO Variable Selection",
-    "text": "LASSO Variable Selection\nTo complement the OLS model, I applied LASSO regularization with cross-validation to identify the optimal penalty parameter (λ) and determine which variables consistently contribute to salary predictions.\nThe objective was to determine which pitching metrics consistently contributed to salary predictions while shrinking less informative variables toward zero."
-  },
-  {
-    "objectID": "projects/arbitration.html#model-findings",
-    "href": "projects/arbitration.html#model-findings",
-    "title": "MLB Arbitration Salary Analysis",
-    "section": "Model Findings",
-    "text": "Model Findings\n\nInnings Pitched was the strongest predictor of first-year arbitration salary.\nERA remained a significant measure of run prevention and salary value.\nStrikeout rate retained predictive value after controlling for workload and ERA.\nWalk rate contributed less explanatory power than other performance metrics.\nLASSO variable selection confirmed innings pitched and ERA as the most influential predictors.\nSeason fixed effects captured changes in arbitration salary environments over time."
+    "section": "Key Findings",
+    "text": "Key Findings\nWorkload and Run Prevention\n\nThe baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R2 of 0.56, suggesting that traditional performance emetics explain a substantial portion of observed variation in log salaries.\n\nWorkload Versus Pitching Effectiveness\n\nThe baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R2 of 0.56, suggesting that traditional performance metrics explain a substantial portion of the observed variation in log salaries.\n\nAdvanced Performance Metrics\n\nLASSO also retained xwOBA and Barrel Rate, suggesting that measures of contact quality may contain additional information relevant to arbitration salary modeling.\n\nModel Limitations\n\nLarge prediction discrepancies for certain pitchers suggest that career accomplishments, pitcher roles, and arbitration comparables may help explain salary differences not fully captured by the baseline model."
   },
   {
     "objectID": "projects/arbitration.html#baseball-operations-application",
@@ -77,11 +84,11 @@
     "text": "Baseball Operations Application\nThis analysis provides a framework for evaluating first-year arbitration salaries using historical performance and compensation data.\nPotential applications include:\n\nSalary Forecasting: Establishing baseline salary estimates for arbitration-eligible pitchers based on prior-season performance.\nPlayer Valuation: Identifying pitchers whose salaries differ substantially from model estimates and investigating potential explanations.\nPayroll Planning: Supporting future arbitration cost estimates and roster construction decisions.\nComparable-Player Analysis: Using statistical models alongside arbitration comparables, career accomplishments, and pitcher roles to inform salary evaluations."
   },
   {
-    "objectID": "projects/arbitration.html#next-steps",
-    "href": "projects/arbitration.html#next-steps",
+    "objectID": "projects/arbitration.html#limitations-and-future-improvements",
+    "href": "projects/arbitration.html#limitations-and-future-improvements",
     "title": "MLB Arbitration Salary Analysis",
-    "section": "Next Steps",
-    "text": "Next Steps\nFuture work will focus on:\n\nResidual Analysis to identify overpaid and underpaid arbitration outcomes.\nBuilding comparable-player groups for arbitration forecasting.\nExpanding the predictor set to include metrics such as WAR and Stuff+.\nCompare linear models with machine learning approaches such as Random Forests and Gradient Boosting."
+    "section": "Limitations and Future Improvements",
+    "text": "Limitations and Future Improvements\nSeveral limitations should be considered when interpreting the results:\n\nOmitted Variables: Career performance, service time, awards, injuries, and arbitration comparables may influence salary outcomes but are not included in the baseline model.\nPitcher Classification: Starting pitchers were identified using Spotrac position designations, which may not accurately reflect their actual usage. Michael King;s 2023 arbitration case illustrates this limitation.\nModel Validation: The reported fitted-value comparisons are in-sample. Out-of-sample validation is needed to assess how well the model predicts future arbitration salaries.\n\nFuture improvements could incorporate career-level statistics, pitcher-role classifications, and comparable-player information, along with out-of-sample testing to evaluate predictive performance."
   },
   {
     "objectID": "projects/arbitration.html#full-presentation",
@@ -159,19 +166,5 @@
     "title": "TrackMan Scouting & Development Reports",
     "section": "Technical Stack",
     "text": "Technical Stack\nLanguages & Tools\n\nR\nQuarto\nTrackMan\n\nPackages\n\ndplyr\nggplot2\ngt\ntidyr\npurrr"
-  },
-  {
-    "objectID": "projects/arbitration.html#key-findings",
-    "href": "projects/arbitration.html#key-findings",
-    "title": "MLB Arbitration Salary Analysis",
-    "section": "Key Findings",
-    "text": "Key Findings\nWorkload and Run Prevention\n\nThe baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R2 of 0.56, suggesting that traditional performance emetics explain a substantial portion of observed variation in log salaries.\n\nWorkload Versus Pitching Effectiveness\n\nThe baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R2 of 0.56, suggesting that traditional performance metrics explain a substantial portion of the observed variation in log salaries.\n\nAdvanced Performance Metrics\n\nLASSO also retained xwOBA and Barrel Rate, suggesting that measures of contact quality may contain additional information relevant to arbitration salary modeling.\n\nModel Limitations\n\nLarge prediction discrepancies for certain pitchers suggest that career accomplishments, pitcher roles, and arbitration comparables may help explain salary differences not fully captured by the baseline model."
-  },
-  {
-    "objectID": "projects/arbitration.html#limitations-and-future-improvements",
-    "href": "projects/arbitration.html#limitations-and-future-improvements",
-    "title": "MLB Arbitration Salary Analysis",
-    "section": "Limitations and Future Improvements",
-    "text": "Limitations and Future Improvements\nSeveral limitations should be considered when interpreting the results:\n\nOmitted Variables: Career performance, service time, awards, injuries, and arbitration comparables may influence salary outcomes but are not included in the baseline model.\nPitcher Classification: Starting pitchers were identified using Spotrac position designations, which may not accurately reflect their actual usage. Michael King;s 2023 arbitration case illustrates this limitation.\nModel Validation: The reported fitted-value comparisons are in-sample. Out-of-sample validation is needed to assess how well the model predicts future arbitration salaries.\n\nFuture improvements could incorporate career-level statistics, pitcher-role classifications, and comparable-player information, along with out-of-sample testing to evaluate predictive performance."
   }
 ]
