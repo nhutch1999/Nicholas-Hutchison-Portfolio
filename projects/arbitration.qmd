@@ -43,7 +43,7 @@ OLS provides an interpretable baseline for examining relationships between pitch
 
 **Workload Versus Pitching Effectiveness**
 
-- The baseline OLS model identified statistically significant associations between innings pitched, ERA, and first-year arbitration salaries. The model achieved an adjusted R^2^ of 0.56, suggesting that traditional performance metrics explain a substantial portion of the observed variation in log salaries.
+- While innings pitched emerged as a significant predictor of arbitration compensation, the results suggest that workload should not be evaluated in isolation. The negative association between ERA and salary indicates that run prevention also plays an important role in determining compensation. These findings suggest that arbitration compensation reflects both the quantity and quality of a pitcher's workload, rather than innings pitched alone.
 
 **Advanced Performance Metrics**
 
